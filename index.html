@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Décoréo - Transformez votre intérieur</title>
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--=============== FONT AWESOME ===============-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+   <!--=============== REMIXICON ===============-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"> 
+
+</head>
+<body>
+    <!--=============== Header ===============-->
+    <header class="header">
+        <nav class="nav container">
+
+            <a href="#" class="nav__logo">Décoréo</a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list" id="nav-list">
+                    <li>
+                        <a href="#accueil" class="nav__link active-link">ACCUEIL</a>
+                    </li>
+
+                    <li class="nav__item">
+                    <a href="#apropos" class="nav__link">A PROPOS</a>
+                    </li>
+
+                    <li class="nav__item">
+                    <a href="#services" class="nav__link">SERVICES</a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link">CONTACT</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="catalogue.html" class="nav__link">CATALOGUE</a>
+                    </li>
+                </ul>
+            
+                <!-- Close button -->
+                <div class="nav__close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </div>
+
+             <!--=============== ICÔNE USER ===============-->
+            <div class="user-icon-container" onclick="toggleLoginForm()">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <!--=============== PANIER D'ACHAT ===============-->
+            <div class="shopping">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+            
+            <!-- Toggle button -->
+             <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-menu-fill"></i>
+             </div>
+        </nav>
+    </header>
+
+    <!-- =============== MAIN ============-->
+     <main class="main">
+        <!--============== ACCUEIL ==============-->
+    <section class="accueil section" id="accueil">
+        <div class="accueil__container container grid">
+
+        </div>
+        <div class="accueil-content">
+            <h1>Transformez votre <span>intérieur</span> en chef-d'œuvre</h1>
+
+            <p>Découvrez notre collection exclusive de décoration d'intérieur pour créer des espaces qui vous ressemblent. 
+                Élégance, confort et style au rendez-vous.</p>
+
+            <a href="#apropos" class="btn1">Découvrir</a>
+        </div>
+
+        <div class="accueil-image">
+            <img src="images/home-img.jpg" alt="Décoration d'intérieur moderne" class="accueil__img">
+        </div>
+    </section>
+
+    <!-- ============== A PROPOS ============== -->
+    <section id="apropos" class="propos">
+        <h2 class="section-title">À Propos de Décoréo</h2>
+        <div class="propos-container">
+            <div class="propos-image">
+                <img src="images/fauteilrose2.jpg" alt="Fauteuil design rose">
+        
+            </div>
+
+            <div class="propos-content">
+                <h3>Notre Histoire & Notre Mission</h3>
+
+                <p> Fondée en 2020, Décoréo est née d'une passion pour la décoration d'intérieur et le design contemporain. 
+                    Notre mission est de rendre accessible à tous un intérieur élégant et personnalisé.
+                </p>
+                <p> Avec plus de 5000 clients satisfaits, nous nous engageons à offrir des produits de qualité premium et un service client irréprochable.
+                     Chaque pièce de notre collection est soigneusement sélectionnée pour allier esthétique et fonctionnalité.
+                </p>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <div>
+                            <strong>Livraison rapide et sécurisée</strong>
+                            <p>Nous livrons partout avec soin et ponctualité.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fas fa-palette"></i>
+                        <div>
+                            <strong>Conseils personnalisés</strong>
+                            <p>Nos experts vous guident dans vos choix déco.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <strong>Qualité garantie</strong>
+                            <p>Produits haut de gamme certifiés et durables.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Satisfait ou remboursé</strong>
+                            <p>Garantie 100% satisfaction sous 30 jours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--============== SERVICES ============== -->
+    <section id="services" class="services">
+        <h2 class="section-title">
+            Nos Services
+        </h2>
+
+        <p style="text-align: center; color: #666; max-width: 800px; margin: 0 auto;">
+            Des services complets pour transformer votre intérieur selon vos envies et votre budget.
+        </p>
+
+        <div class="services-container">
+            <div class="service-card">
+                <i class="fas fa-ruler-combined"></i>
+
+                <h3>
+                    Conseil en décoration
+                </h3>
+                <p>Nos décorateurs d'intérieur vous accompagnent dans la conception de votre projet.
+                     Analyse de l'espace, choix des couleurs, agencement optimisé.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-paint-roller"></i>
+
+                <h3>Aménagement sur mesure</h3>
+                <p>Création de meubles et éléments de décoration sur mesure adaptés à vos besoins spécifiques et aux dimensions de votre espace.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+
+                <h3>Installation & Montage</h3>
+
+                <p>Service d'installation professionnel pour tous vos meubles et accessoires. 
+                    Montage soigné et rapide par nos équipes qualifiées.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-lightbulb"></i>
+
+                <h3>Conception d'éclairage</h3>
+
+                <p>Étude et mise en place de solutions d'éclairage 
+                    pour sublimer votre intérieur et créer l'ambiance parfaite.                  
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-swatchbook"></i>
+                <h3>Sélection de matériaux</h3>
+                <p>Accompagnement dans le choix des tissus, revêtements, et matériaux 
+                    pour un résultat harmonieux et durable.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-headset"></i>
+
+                <h3>Suivi Personnalisé</h3>
+
+                <p>Un conseiller dédié suit votre projet de A à Z.
+                     Disponibilité, écoute et réactivité pour votre satisfaction.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== PRODUITS ============== -->
+    <section id="produits" class="produits">
+        <h2 class="section-title">Nos Produits</h2>
+
+        <p style="text-align: center; color: #666; max-width: 800px; margin: 0 auto;">
+            Une sélection premium de décoration d'intérieur pour sublimer chaque pièce de votre maison.
+        </p>
+
+        <div class="produits-container">
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/fauteilrose.jpg" alt="Canapé Moderne">
+                </div>
+
+                <div class="produit-info">
+                    <h3>Canapé Moderne</h3>
+                    <p>Confort et élégance scandinave</p>
+                    <div class="produit-price">15990 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Canapé Moderne', 15990, 'fa-couch')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(1)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/lampe1.jpg" alt="Lampe Design">
+                </div>
+
+                <div class="produit-info">
+                    <h3>Lampe Design</h3>
+                    <p>Éclairage d'ambiance unique</p>
+                    <div class="produit-price">10000 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Lampe Design', 10000, 'fa-lightbulb')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(2)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/tableau1.jpg" alt="Tableau Abstrait">
+                </div>
+
+                <div class="produit-info">
+                    <h3>Tableau Abstrait</h3>
+                    <p>Art contemporain pour vos murs</p>
+                    <div class="produit-price">24000 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Tableau Abstrait', 24000, 'fa-image')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(3)">Voir</button>
+                    </div>
+                </div>
+            </div>
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/fauteuil-vert.jpg" alt="Fauteuil Vintage">
+                </div>
+                <div class="produit-info">
+                    <h3>Fauteuil Vintage</h3>
+                    <p>Style rétro et confortable</p>
+                    <div class="produit-price">31500 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Fauteuil Vintage', 31500, 'fa-chair')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(4)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/miroir.jpg" alt="Miroir Décoratif">
+                </div>
+
+                <div class="produit-info">
+                    <h3>Miroir Décoratif</h3>
+                    <p>Agrandit et illumine l'espace</p>
+                    <div class="produit-price">8700 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Miroir Décoratif', 8700, 'fa-mirror')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(5)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/bar.jpg" alt="Petit bar design">
+                </div>
+
+                <div class="produit-info">
+                    <h3>Petit bar</h3>
+                    <p>Petit espace pour ranger</p>
+                    <div class="produit-price">19000 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Petit bar', 19000, 'fa-glass-martini-alt')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(6)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/vase1.jpg" alt="Vase Céramique">
+                </div>
+                <div class="produit-info">
+                    <h3>Vase Céramique</h3>
+                    <p>Artisanat de qualité premium</p>
+                    <div class="produit-price">18000 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Vase Céramique', 18000, 'fa-leaf')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(7)">Voir</button>
+                    </div>
+                </div>
+            </div>
+
+              <div class="produit-card">
+                <div class="produit-image">
+                    <img src="images/guéridon.jpg" alt="Guéridon stylé">
+                </div>
+                <div class="produit-info">
+                    <h3>Guéridon stylé</h3>
+                    <p>Soutient ton style avec élégance</p>
+                    <div class="produit-price">15000 FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('Guéridon stylé', 15000, 'fa-table')">Ajouter au panier</button>
+                        <button class="btn-view-small" onclick="voirProduit(8)">Voir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="catalogue.html" class="btn1">Voir Plus</a>
+        </div>
+    </section>
+
+    <!-- =============== SECTION POUR LES TEMOIGNAGES =============== -->
+    <section id="testimonial" class="testimonials-section">
+        <h2 class="section-title">Avis de nos clients</h2>
+        <p style="text-align: center; color: #666; max-width: 800px; margin: 0 auto 3rem;">
+            Ce que nos clients satisfaits disent de Décoreo
+        </p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="images/avatar-1.jpg" alt="image" class="temoignage_img">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Jean Dubois</h4>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Excellent service ! J'ai commandé un canapé et la qualité est exceptionnelle. 
+                    L'équipe est très professionnelle et la livraison a été rapide."
+                </p>
+                <span class="testimonial-date">Il y a 2 semaines</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="images/avatar-2.jpg" alt="image" class="temoignage_img">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Ngo Epoune</h4>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Super expérience ! Les meubles sont de très bonne qualité et les prix sont vraiment compétitifs. 
+                    Je recommande vivement Décoreo."
+                </p>
+                <span class="testimonial-date">Il y a 1 mois</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="images/avatar-3.jpg" alt="image" class="temoignage_img">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Boukar Diallo</h4>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "J'adore ma nouvelle décoration ! Le service client est à l'écoute et m'a bien conseillée. 
+                    Les tableaux africains sont magnifiques !"
+                </p>
+                <span class="testimonial-date">Il y a 3 semaines</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="images/avatar-4.jpg" alt="image" class="temoignage_img">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Emma blanche</h4>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Livraison impeccable et produits conformes à la description. 
+                    J'ai transformé mon salon grâce à Décoreo. Merci !"
+                </p>
+                <span class="testimonial-date">Il y a 1 semaine</span>
+            </div>
+        </div>
+    </section>
+
+    <!--============== CONTACT ==============-->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contactez-Nous</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Adresse</strong>
+                        <p>IUT - Douala - Cameroun</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Téléphone</strong>
+                        <p>+237 6XX XXX XXX</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>contact@decoreo.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horaires</strong>
+                        <p>Lun-Sam: 9h-18h</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Sujet *</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn1" style="width: 100%;">Envoyer le message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============== LOGIN/REGISTER MODAL ============== -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Connexion</h2>
+                <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            </div>
+        
+            <!-- Formulaire de Connexion -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email *</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe *</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn1" style="width: 100%; margin-bottom: 1rem;">
+                    Se connecter
+                </button>
+                <div style="text-align: center;">
+                    <a href="#" onclick="showRegisterForm()" class="auth-switch">
+                     Pas de compte ? <small class="small">S'inscrire</small> 
+                    </a>
+                </div>
+            </form>
+
+            <!-- Formulaire d'Inscription -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-name">Nom complet *</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email *</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Téléphone</label>
+                    <input type="tel" id="register-phone" placeholder="+237 XXX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mot de passe *</label>
+                    <input type="password" id="register-password" minlength="6" required>
+                    <small style="color: #666;">Minimum 6 caractères</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmer le mot de passe *</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn1" style="width: 100%; margin-bottom: 1rem;">
+                    S'inscrire
+                </button>
+                <div style="text-align: center;">
+                    <a href="#" onclick="showLoginForm()" class="auth-switch">
+                        Déjà un compte ? <small class="small">Se connecter</small>
+                    </a>
+                </div>
+            </form>
+
+            <!-- État connecté -->
+            <div id="userProfile" class="auth-form" style="display: none;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3 id="userWelcome">Bonjour, </h3>
+                    <p id="userEmail" style="color: #666;"></p>
+                </div>
+                
+                <button class="btn1 btn-logout" onclick="handleLogout()" style="width: 100%; margin-top: 2rem;">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--============== Cart Sidebar ==============-->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Mon Panier</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0 FCFA</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Commander</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Finaliser la commande</h2>
+                <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            </div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <h3 style="margin-bottom: 1rem;">Informations de livraison</h3>
+                <div class="form-group">
+                    <label for="checkout-name">Nom complet *</label>
+                    <input type="text" id="checkout-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-email">Email *</label>
+                    <input type="email" id="checkout-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-phone">Téléphone *</label>
+                    <input type="tel" id="checkout-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-address">Adresse complète *</label>
+                    <textarea id="checkout-address" required style="min-height: 80px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-city">Ville *</label>
+                    <input type="text" id="checkout-city" required>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem;">Mode de paiement</h3>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="payment" value="cash" checked> Paiement à la livraison
+                    </label>
+                    <label style="margin-top: 0.5rem; display: block;">
+                        <input type="radio" name="payment" value="mobile"> Mobile Money (MTN/Orange)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout-notes">Notes supplémentaires</label>
+                    <textarea id="checkout-notes" style="min-height: 80px;" placeholder="Instructions spéciales pour la livraison..."></textarea>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 1rem; border-radius: 5px; margin: 1.5rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Sous-total:</span>
+                        <span id="checkoutSubtotal">0FCFA</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Livraison:</span>
+                        <span>A vos frais</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; border-top: 2px solid #ddd; padding-top: 0.5rem; margin-top: 0.5rem;">
+                        <span>Total:</span>
+                        <span id="checkoutTotal" style="color: #d4a373;">0FCFA</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn1" style="width: 100%;">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+    </main>
+
+    <!--============== Success Message ==============-->
+    <div class="success-message" id="successMessage"></div>
+
+    <!--============== Footer ==============-->
+    <footer>
+        <div class="nav__logo" style="font-size: 2rem; margin-bottom: 1rem;">Décoréo</div>
+        <p>Transformez votre intérieur avec style et élégance</p>
+
+        <p> <i class="ri-map-pin-2-fill"></i> Akwa - Douala - Cameroun | 
+            <i class="ri-phone-fill"></i> +237 6XX XXX XXX | 
+            <i class="ri-mail-send-line"></i> contact@decoreo.com
+        </p>
+
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7;">© 2025 Décoréo. Tous droits réservés.</p>
+    </footer>
+
+    <!--=============== SROLL UP ===============-->
+    <a href="#" class="scrollup" id="scroll-up">
+       <i class="ri-arrow-up-double-fill"></i> 
+    </a>
+
+    <!--===============  MAIN JS  ===============-->
+    <script src="main.js"></script>
+</body>
+</html>

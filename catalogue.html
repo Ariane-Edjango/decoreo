@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - Décoréo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css">
+</head>
+<body>
+    <!--============== HEADER ==============-->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">Décoréo</a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list" id="nav-list">
+                    <li>
+                        <a href="index.html" class="nav__link">ACCUEIL</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#apropos" class="nav__link">A PROPOS</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services" class="nav__link">SERVICES</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#contact" class="nav__link">CONTACT</a>
+                    </li>
+
+                    <li>
+                        <a href="catalogue.html" class="nav__link active-link">CATALOGUE</a>
+                    </li>
+                </ul>
+
+                <div class="nav__close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </div>
+            
+            <!--=============== ICÔNE USER ===============-->
+           <div class="user-icon-container" onclick="toggleLoginForm()">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <!--=============== PANIER D'ACHAT ===============-->
+            <div class="shopping">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+
+            <!-- Toggle button -->
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-menu-fill"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============== LOGIN/REGISTER MODAL ============== -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Connexion</h2>
+                <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            </div>
+        
+            <!-- Formulaire de Connexion -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email *</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe *</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn1" style="width: 100%; margin-bottom: 1rem;">
+                    Se connecter
+                </button>
+                <div style="text-align: center;">
+                    <a href="#" onclick="showRegisterForm()" class="auth-switch">
+                     Pas de compte ? <small class="small">S'inscrire</small> 
+                    </a>
+                </div>
+            </form>
+
+            <!-- Formulaire d'Inscription -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-name">Nom complet *</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email *</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Téléphone</label>
+                    <input type="tel" id="register-phone" placeholder="+237 XXX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mot de passe *</label>
+                    <input type="password" id="register-password" minlength="6" required>
+                    <small style="color: #666;">Minimum 6 caractères</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmer le mot de passe *</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn1" style="width: 100%; margin-bottom: 1rem;">
+                    S'inscrire
+                </button>
+                <div style="text-align: center;">
+                    <a href="#" onclick="showLoginForm()" class="auth-switch">
+                        Déjà un compte ? <small class="small">Se connecter</small>
+                    </a>
+                </div>
+            </form>
+
+            <!-- État connecté -->
+            <div id="userProfile" class="auth-form" style="display: none;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3 id="userWelcome">Bonjour, </h3>
+                    <p id="userEmail" style="color: #666;"></p>
+                </div>
+                
+                <button class="btn1 btn-logout" onclick="handleLogout()" style="width: 100%; margin-top: 2rem;">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== CART SIDEBAR ============== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Mon Panier</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0FCFA</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Commander</button>
+        </div>
+    </div>
+
+    <!-- ============== CHECKOUT MODAL ============== -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Finaliser la commande</h2>
+                <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            </div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <h3 style="margin-bottom: 1rem;">Informations de livraison</h3>
+                <div class="form-group">
+                    <label for="checkout-name">Nom complet *</label>
+                    <input type="text" id="checkout-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-email">Email *</label>
+                    <input type="email" id="checkout-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-phone">Téléphone *</label>
+                    <input type="tel" id="checkout-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-address">Adresse complète *</label>
+                    <textarea id="checkout-address" required style="min-height: 80px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-city">Ville *</label>
+                    <input type="text" id="checkout-city" required>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem;">Mode de paiement</h3>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="payment" value="cash" checked> Paiement à la livraison
+                    </label>
+                    <label style="margin-top: 0.5rem; display: block;">
+                        <input type="radio" name="payment" value="mobile"> Mobile Money (MTN/Orange)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout-notes">Notes supplémentaires</label>
+                    <textarea id="checkout-notes" style="min-height: 80px;" placeholder="Instructions spéciales pour la livraison..."></textarea>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 1rem; border-radius: 5px; margin: 1.5rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Sous-total:</span>
+                        <span id="checkoutSubtotal">0FCFA</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Livraison:</span>
+                        <span>A vos frais</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; border-top: 2px solid #ddd; padding-top: 0.5rem; margin-top: 0.5rem;">
+                        <span>Total:</span>
+                        <span id="checkoutTotal" style="color: #d4a373;">0FCFA</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn1" style="width: 100%;">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============== SUCCESS MESSAGE ============== -->
+    <div class="success-message" id="successMessage"></div>
+
+    <!--============== CATALOGUE DE PRODUITS ==============-->
+    <main class="main">
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Bienvenue dans le vaste catalogue de DÉCORÉO</h2>
+                <p>Découvrez les meilleurs produits et promotions exclusives</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+                    <button id="searchButton">
+                        <i class="ri-search-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteneur principal pour tous les produits -->
+        <section id="all-products" class="produits">
+            <h2 class="section-title">Notre Catalogue Complet</h2>
+            <p style="text-align: center; color: #666; max-width: 800px; margin: 0 auto;">
+                Découvrez notre sélection complète de meubles et décorations pour votre intérieur.
+            </p>
+            
+            <!-- Filtres de catégories -->
+            <div class="categories-filter" style="text-align: center; margin: 2rem 0;">
+                <button class="filter-btn active" data-category="all">Tous</button>
+                <button class="filter-btn" data-category="decouvertes">Découvertes</button>
+                <button class="filter-btn" data-category="chaises">Chaises & Fauteuils</button>
+                <button class="filter-btn" data-category="tables">Tables & Tapis</button>
+                <button class="filter-btn" data-category="tableaux">Tableaux & Vases</button>
+                <button class="filter-btn" data-category="amenagements">Aménagements</button>
+            </div>
+
+            <div class="produits-container" id="produitsContainer">
+                <!-- Les produits seront chargés ici par JavaScript -->
+            </div>
+        </section>
+
+        <!--============== Footer ==============-->
+        <footer>
+            <div class="nav__logo" style="font-size: 2rem; margin-bottom: 1rem;">Décoréo</div>
+            <p>Transformez votre intérieur avec style et élégance</p>
+            <p> 
+                <i class="ri-map-pin-2-fill"></i> Akwa - Douala - Cameroun | 
+                <i class="ri-phone-fill"></i> +237 6XX XXX XXX | 
+                <i class="ri-mail-send-line"></i> contact@decoreo.com
+            </p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">© 2025 Décoréo. Tous droits réservés.</p>
+        </footer>
+    </main>
+
+      <!--=============== SROLL UP ===============-->
+    <a href="#" class="scrollup" id="scroll-up">
+       <i class="ri-arrow-up-double-fill"></i> 
+    </a>
+    
+    <script src="main.js"></script>
+    <script>
+        // Données des produits pour le catalogue
+
+        const catalogueProduits = [
+
+            // PRODUITS DE DÉCOUVERTES
+            { id: 1, nom: "Canapé Moderne", description: "Confort et élégance scandinave", prix: 15990, image: "images/fauteilrose.jpg", categorie: "decouvertes", icon: "fa-couch" },
+            { id: 2, nom: "Lampe Design", description: "Éclairage d'ambiance unique", prix: 10000, image: "images/lampe1.jpg", categorie: "decouvertes", icon: "fa-lightbulb" },
+            { id: 3, nom: "Tableau Abstrait", description: "Art contemporain pour vos murs", prix: 24000, image: "images/tableau1.jpg", categorie: "decouvertes", icon: "fa-image" },
+            { id: 4, nom: "Fauteuil Vintage", description: "Style rétro et confortable", prix: 31500, image: "images/fauteuil-vert.jpg", categorie: "decouvertes", icon: "fa-chair" },
+            { id: 5, nom: "Miroir Décoratif", description: "Agrandit et illumine l'espace", prix: 8700, image: "images/miroir.jpg", categorie: "decouvertes", icon: "fa-mirror" },
+            { id: 6, nom: "Petit bar", description: "Petit espace pour ranger", prix: 19000, image: "images/bar.jpg", categorie: "decouvertes", icon: "fa-glass-martini-alt" },
+            { id: 7, nom: "Vase Céramique", description: "Artisanat de qualité premium", prix: 18000, image: "images/vase1.jpg", categorie: "decouvertes", icon: "fa-leaf" },
+            { id: 8, nom: "Guéridon stylé", description: "Soutient ton style avec élégance", prix: 15000, image: "images/guéridon.jpg", categorie: "decouvertes", icon: "fa-table" },
+
+            // CHAISES ET FAUTEUILS
+            { id: 9, nom: "Chaise Moderne", description: "Confort dans sa simplicité", prix: 15000, image: "images2/chaise1.jpeg", categorie: "chaises", icon: "fa-chair" },
+            { id: 10, nom: "Chaise luxieuse", description: "Pour tout vos meilleurs events", prix: 18000, image: "images2/chaise2.jpeg", categorie: "chaises", icon: "fa-chair" },
+            { id: 11, nom: "Chaise de blouds", description: "Pour tous vos moments relax", prix: 25000, image: "images2/chaise3.jpeg", categorie: "chaises", icon: "fa-chair" },
+            { id: 12, nom: "Chaise gaming", description: "Pour les amateurs de jeux videos", prix: 35000, image: "images2/chaise4.jpg", categorie: "chaises", icon: "fa-chair" },
+            { id: 13, nom: "Fauteuil Décoratif", description: "Illuminez votre maison", prix: 45000, image: "images2/fauteuil1.jpg", categorie: "chaises", icon: "fa-couch" },
+            { id: 14, nom: "Fauteuil relaxant", description: "Pour vos moments de détente", prix: 40000, image: "images2/fauteuil2.jpg", categorie: "chaises", icon: "fa-couch" },
+            { id: 15, nom: "Fauteuil luxieux", description: "Artisanat de qualité premium", prix: 35000, image: "images2/fauteuil3.jpeg", categorie: "chaises", icon: "fa-couch" },
+            { id: 16, nom: "Fauteuil simple", description: "Soutient ton style avec élégance", prix: 30000, image: "images2/fauteuil4.jpeg", categorie: "chaises", icon: "fa-couch" },
+
+            // TABLES ET TAPIS
+            { id: 17, nom: "Table Moderne", description: "Pour vos dîners en famille", prix: 21000, image: "images2/table1.jpg", categorie: "tables", icon: "fa-table" },
+            { id: 18, nom: "Table D'accueil", description: "Pour vos réceptions", prix: 22000, image: "images2/table2.jpg", categorie: "tables", icon: "fa-table" },
+            { id: 19, nom: "Table simple", description: "Excellent pour travailler", prix: 24900, image: "images2/table3.jpg", categorie: "tables", icon: "fa-table" },
+            { id: 20, nom: "Table luxieuse", description: "Style moderne et confortable", prix: 50000, image: "images2/table4.jpeg", categorie: "tables", icon: "fa-table" },
+            { id: 21, nom: "Tapis nettoyant", description: "Pour garder votre maison clean", prix: 5000, image: "images2/tapis.jpeg", categorie: "tables", icon: "fa-square" },
+            { id: 22, nom: "Tapis moderne", description: "Parfait pour embellir votre salon", prix: 60000, image: "images2/tapis2.jpeg", categorie: "tables", icon: "fa-square" },
+            { id: 23, nom: "Tapis style Céramique", description: "Artisanat de qualité premium", prix: 10000, image: "images2/tapis3.jpg", categorie: "tables", icon: "fa-square" },
+            { id: 24, nom: "Tapis stylé", description: "Accueillant et beau", prix: 7000, image: "images2/tapis44.jpeg", categorie: "tables", icon: "fa-square" },
+
+            // TABLEAUX ET VASES
+            { id: 25, nom: "Tableau Africain 1", description: "Art contemporain pour vos murs", prix: 20000, image: "images2/tableau1.jpg", categorie: "tableaux", icon: "fa-image" },
+            { id: 26, nom: "Tableau Africain 2", description: "Art contemporain pour vos murs", prix: 26000, image: "images2/tableau2.jpeg", categorie: "tableaux", icon: "fa-image" },
+            { id: 27, nom: "Tableau Africain 3", description: "Art contemporain pour vos murs", prix: 11000, image: "images2/tableau3.jpg", categorie: "tableaux", icon: "fa-image" },
+            { id: 28, nom: "Tableau Leonel Messi", description: "Marquez vos murs", prix: 13000, image: "images2/tableau4.jpg", categorie: "tableaux", icon: "fa-image" },
+            { id: 29, nom: "Vase Nature", description: "Petite belle touche de vert", prix: 9000, image: "images2/vase 1_.jpg", categorie: "tableaux", icon: "fa-leaf" },
+            { id: 30, nom: "Vase Noir", description: "Parfait à côté de votre chevet", prix: 9900, image: "images2/vase 2.jpg", categorie: "tableaux", icon: "fa-leaf" },
+            { id: 31, nom: "Vase Céramique", description: "Artisanat de qualité premium", prix: 8000, image: "images2/vase3.jpg", categorie: "tableaux", icon: "fa-leaf" },
+            { id: 32, nom: "Vase stylé", description: "Soutient ton style avec élégance", prix: 7000, image: "images2/vase4.jpg", categorie: "tableaux", icon: "fa-leaf" },
+
+            // AMÉNAGEMENTS D'INTÉRIEUR
+            { id: 33, nom: "Mini Frigo Moderne", description: "Pour vos petites réceptions", prix: 15000, image: "images2/Minibar-hotel-termoabsorcion-PureT_01.jpg", categorie: "amenagements", icon: "fa-wine-bottle" },
+            { id: 34, nom: "Potage", description: "Beau et élégant pour un coin", prix: 18700, image: "images2/bac-a-fleurs-minifor-heinrich-bock.jpg", categorie: "amenagements", icon: "fa-leaf" },
+            { id: 35, nom: "Buanderie", description: "Où classer vos vêtements à laver ?", prix: 44900, image: "images2/buanderie.jpg", categorie: "amenagements", icon: "fa-tshirt" },
+            { id: 36, nom: "Petit Bureau complet", description: "Style moderne et confortable", prix: 50900, image: "images/bureau1.jpg", categorie: "amenagements", icon: "fa-desk" },
+            { id: 37, nom: "Cadres Photos", description: "Encadrez vos moments", prix: 15900, image: "images/cadre2.jpg", categorie: "amenagements", icon: "fa-image" },
+            { id: 38, nom: "Meuble Télé", description: "Support pour vos télés", prix: 20500, image: "images/meubletélémurale.jpg", categorie: "amenagements", icon: "fa-image" },
+            { id: 39, nom: "Etagère stylé", description: "Etagère pour vos rangements", prix: 10000, image: "images/étagère1.jpg", categorie: "amenagements", icon: "fa-image" },
+            { id: 40, nom: "Lampe murale", description: "Lampe murale", prix: 9000, image: "images/lampemurale.jpg", categorie: "amenagements", icon: "fa-image"}
+        ];
+
+    // Fonction pour afficher les produits avec bouton "Voir"
+    function afficherProduitsCatalogue(produits = catalogueProduits) {
+        const container = document.getElementById('produitsContainer');
+        if (!container) return;
+
+        container.innerHTML = produits.map(produit => `
+            <div class="produit-card" data-category="${produit.categorie}" data-name="${produit.nom.toLowerCase()}">
+                <div class="produit-image">
+                    <img src="${produit.image}" alt="${produit.nom}" onerror="this.src='images/placeholder.jpg'">
+                </div>
+                <div class="produit-info">
+                    <h3>${produit.nom}</h3>
+                    <p>${produit.description}</p>
+                    <div class="produit-price">${produit.prix.toLocaleString()} FCFA</div>
+                    <div class="produit-actions">
+                        <button class="add-to-cart" onclick="addToCart('${produit.nom.replace(/'/g, "\\'")}', ${produit.prix}, '${produit.icon}', ${produit.id})">
+                             Ajouter au panier
+                        </button>
+                        <button class="btn-view-small" onclick="voirProduit(${produit.id})">
+                            Voir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Fonction pour afficher les détails d'un produit
+    function voirProduit(productId) {
+        const produit = catalogueProduits.find(p => p.id === productId);
+        if (!produit) return;
+
+        // Créer le modal de détails
+        const modalHtml = `
+            <div class="modal product-modal active" id="productModal">
+                <div class="modal-content product-modal-content">
+                    <div class="modal-header">
+                        <h2>Détails du produit</h2>
+                        <span class="close-modal" onclick="fermerModalProduit()">&times;</span>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-details-image">
+                            <img src="${produit.image}" alt="${produit.nom}" 
+                                 onerror="this.src='images/placeholder.jpg'">
+                        </div>
+                        <div class="product-details-info">
+                            <h3>${produit.nom}</h3>
+                            <p class="product-description">${produit.description}</p>
+                            <div class="product-price-large">${produit.prix.toLocaleString()} FCFA</div>
+                            <div class="product-meta">
+                                <div class="product-category">
+                                    <strong>Catégorie:</strong> ${getCategorieName(produit.categorie)}
+                                </div>
+                                <div class="product-id">
+                                    <strong>Référence:</strong> #${produit.id.toString().padStart(3, '0')}
+                                </div>
+                            </div>
+                            <div class="product-actions-large">
+                                <button class="add-to-cart-large" 
+                                        onclick="addToCart('${produit.nom.replace(/'/g, "\\'")}', ${produit.prix}, '${produit.icon}', ${produit.id}); fermerModalProduit()">
+                                    <i class="fas fa-shopping-cart"></i> Ajouter au panier
+                                </button>
+                                <button class="btn-close-details" onclick="fermerModalProduit()">
+                                    <i class="fas fa-times"></i> Fermer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Ajouter le modal au body
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        // Empêcher le défilement du body
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Fonction pour fermer le modal produit
+    function fermerModalProduit() {
+        const modal = document.getElementById('productModal');
+        if (modal) {
+            modal.remove();
+        }
+        document.body.style.overflow = 'auto';
+    }
+
+    // Fonction pour obtenir le nom complet de la catégorie
+    function getCategorieName(categorie) {
+        const categories = {
+            'decouvertes': 'Découvertes',
+            'chaises': 'Chaises & Fauteuils',
+            'tables': 'Tables & Tapis',
+            'tableaux': 'Tableaux & Vases',
+            'amenagements': 'Aménagements'
+        };
+        return categories[categorie] || categorie;
+    }
+
+    // Fermer le modal en cliquant à l'extérieur
+    document.addEventListener('click', function(event) {
+        const modal = document.getElementById('productModal');
+        if (modal && event.target === modal) {
+            fermerModalProduit();
+        }
+    });
+
+    // Fermer le modal avec la touche Échap
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            fermerModalProduit();
+        }
+    });
+
+        /* ================ Fonction de recherche pour le catalogue ================ */
+
+        function initialiserRechercheCatalogue() {
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            
+            if (!searchInput || !searchButton) return;
+            
+            function effectuerRecherche() {
+                const termeRecherche = searchInput.value.toLowerCase().trim();
+                const produits = document.querySelectorAll('.produit-card');
+                
+                if (!termeRecherche) {
+                    resetRechercheCatalogue();
+                    return;
+                }
+                
+                let aResultats = false;
+                
+                produits.forEach(produit => {
+                    const nomProduit = produit.getAttribute('data-name');
+                    const titreProduit = produit.querySelector('h3').textContent.toLowerCase();
+                    const descriptionProduit = produit.querySelector('p').textContent.toLowerCase();
+                    
+                    if (nomProduit.includes(termeRecherche) || 
+                        titreProduit.includes(termeRecherche) || 
+                        descriptionProduit.includes(termeRecherche)) {
+                        produit.style.display = 'block';
+                        aResultats = true;
+                    } else {
+                        produit.style.display = 'none';
+                    }
+                });
+                
+                afficherResultatsRechercheCatalogue(aResultats, termeRecherche);
+            }
+            
+            /*=========== Événements ===========*/
+            searchButton.addEventListener('click', effectuerRecherche);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    effectuerRecherche();
+                }
+            });
+            
+            /*=========== Recherche en temps réel ===========*/
+            searchInput.addEventListener('input', function() {
+                if (this.value.length === 0) {
+                    resetRechercheCatalogue();
+                } else if (this.value.length >= 2) {
+                    effectuerRecherche();
+                }
+            });
+        }
+
+        /* ================ Fonction d'affichage des résultats ================*/
+        function afficherResultatsRechercheCatalogue(aResultats, terme) {
+            const messageExistant = document.getElementById('message-resultats-recherche-catalogue');
+            if (messageExistant) {
+                messageExistant.remove();
+            }
+            
+            if (!aResultats) {
+                const container = document.getElementById('produitsContainer');
+                const message = document.createElement('div');
+                message.id = 'message-resultats-recherche-catalogue';
+                message.style.cssText = 'text-align: center; padding: 3rem; color: #666; grid-column: 1 / -1;';
+                message.innerHTML = `
+                    <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; color: #d4a373;"></i>
+                    <h3 style="margin-bottom: 1rem;">Aucun produit trouvé</h3>
+                    <p style="margin-bottom: 1.5rem;">Aucun résultat pour "<strong>${terme}</strong>"</p>
+                    <button onclick="resetRechercheCatalogue()" class="btn1">Afficher tous les produits</button>
+                `;
+                container.appendChild(message);
+            }
+        }
+
+        function resetRechercheCatalogue() {
+            const produits = document.querySelectorAll('.produit-card');
+            produits.forEach(produit => {
+                produit.style.display = 'block';
+            });
+            
+            const message = document.getElementById('message-resultats-recherche-catalogue');
+            if (message) {
+                message.remove();
+            }
+            
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+        }
+
+        /*============= Filtrage par catégorie =============*/
+        function initialiserFiltresCategories() {
+            const boutonsFiltres = document.querySelectorAll('.filter-btn');
+            
+            boutonsFiltres.forEach(bouton => {
+                bouton.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    boutonsFiltres.forEach(btn => btn.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    const categorie = this.getAttribute('data-category');
+                    filtrerParCategorie(categorie);
+                });
+            });
+        }
+
+        function filtrerParCategorie(categorie) {
+            const produits = document.querySelectorAll('.produit-card');
+            
+            produits.forEach(produit => {
+                if (categorie === 'all') {
+                    produit.style.display = 'block';
+                } else {
+                    const categorieProduit = produit.getAttribute('data-category');
+                    if (categorieProduit === categorie) {
+                        produit.style.display = 'block';
+                    } else {
+                        produit.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        /*=========== Initialiser le catalogue au chargement ===========*/
+        document.addEventListener('DOMContentLoaded', function() {
+            afficherProduitsCatalogue();
+            initialiserRechercheCatalogue();
+            initialiserFiltresCategories();
+            
+            // S'assurer que le panier est à jour
+            if (typeof updateCart === 'function') {
+                updateCart();
+            }
+        });
+
+        // Rendre les fonctions accessibles globalement
+        window.resetRechercheCatalogue = resetRechercheCatalogue;
+    </script>
+</body>
+</html>
